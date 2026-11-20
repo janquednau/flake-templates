@@ -1,0 +1,11 @@
+.direnv/
+.venv/
+__pycache__/
+wheels/
+log/
+*.pyc
+*.json
+*.log
+*.db
+result
+result-*
