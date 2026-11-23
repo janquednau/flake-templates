@@ -41,9 +41,8 @@
         devShells.default = pkgs.mkShell {
           packages = pkgs.lib.flatten (builtins.attrValues shellPackages);
 
-          env = {
-            LD_LIBRARY_PATH =
-              if shellPackages.sysLibs != [ ] then pkgs.lib.makeLibraryPath shellPackages.sysLibs else null;
+          env = pkgs.lib.optionalAttrs (shellPackages.sysLibs != [ ]) {
+            LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath shellPackages.sysLibs;
           };
 
           shellHook = ''
