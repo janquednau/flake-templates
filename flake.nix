@@ -9,6 +9,10 @@
         path = ./python;
       };
 
+      haskell = {
+        path = ./haskell;
+      };
+
       default = self.templates.generic;
     };
   };
